@@ -242,13 +242,19 @@ footer {
 
 <script>
 function searchHomes() {
-    const query = document.getElementById("location").value.toLowerCase();
+    const query = document.getElementById("location").value.trim().toLowerCase();
     const cards = document.querySelectorAll(".card");
+    let found = 0;
 
     cards.forEach(card => {
-        const location = card.dataset.location;
-        card.style.display = location.includes(query) ? "block" : "none";
+        const location = (card.dataset.location || "").toLowerCase();
+        const details = card.innerText.toLowerCase();
+        const matches = !query || location.includes(query) || details.includes(query);
+        card.style.display = matches ? "block" : "none";
+        if (matches) found++;
     });
+
+    alert(found + " properties found.");
 }
 
 function contactSeller(property) {
